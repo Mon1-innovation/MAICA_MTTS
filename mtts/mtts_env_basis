@@ -33,14 +33,24 @@ MTTS_TTS_EXTRA = '
 
 # Rotate MTTS cache every [] hours or not
 MTTS_ROTATE_TTSCACHE = '168'
-# Precomputed voice character. Mutes all REF_... var if set
-MTTS_PREC_CHR = ''
-# Path to reference audio
-MTTS_REF_PATH = ''# file://..., https://...
-# TTS language of reference audio
-MTTS_REF_LANG = 'en'
-# TTS text of reference audio
-MTTS_REF_TEXT = 'Now, I actually do have the perspective of the other Monika, too. And you know, honestly, the side of me that let those insults get to me is kind of frustrated.'
+# Precomputed voice character for ZH. Mutes corresponding REF_... var if set
+MTTS_PREC_CHR_ZH = ''
+# Precomputed voice character for EN. Mutes corresponding REF_... var if set
+MTTS_PREC_CHR_EN = ''
+# Precomputed voice character for auto_lang. Mutes corresponding REF_... var if set
+MTTS_PREC_CHR_AUTO = ''
+# Path to reference audio for ZH
+MTTS_REF_PATH_ZH = ''# file://..., https://...
+# Path to reference audio for EN
+MTTS_REF_PATH_EN = ''# file://..., https://...
+# Path to reference audio for auto_lang
+MTTS_REF_PATH_AUTO = ''# file://..., https://...
+# TTS text of reference audio for ZH
+MTTS_REF_TEXT_ZH = 'Now, I actually do have the perspective of the other Monika, too. And you know, honestly, the side of me that let those insults get to me is kind of frustrated.'
+# TTS text of reference audio for EN
+MTTS_REF_TEXT_EN = 'Now, I actually do have the perspective of the other Monika, too. And you know, honestly, the side of me that let those insults get to me is kind of frustrated.'
+# TTS text of reference audio for auto_lang
+MTTS_REF_TEXT_AUTO = 'Now, I actually do have the perspective of the other Monika, too. And you know, honestly, the side of me that let those insults get to me is kind of frustrated.'
 # Censor TTS input or not, number for limit
 MTTS_CENSOR_QUERY = '0'
 

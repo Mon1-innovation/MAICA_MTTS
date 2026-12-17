@@ -35,6 +35,7 @@ class TTSRequestV2(AsyncCreator):
             return data
 
     class StdContent(BaseModel):
+        target_lang: TargetLangType = "zh"
         emotion: Optional[str] = None
         persistent: bool = True
 
@@ -84,6 +85,7 @@ class TTSRequestV2(AsyncCreator):
         self.fsc = fsc
 
         self.text = self.proceed_tts_text(ess_content.raw_text)
+        self.target_lang = std_content.target_lang
         self.emo_prompt = self.emotion_mapping(std_content.emotion)
         self.persistent = std_content.persistent
 
@@ -135,16 +137,30 @@ class TTSRequestV2(AsyncCreator):
         if self.super.modified:
             sync_messenger(info=f"\nModified tts super params detected:\n{json.dumps(self.super.model_dump(), ensure_ascii=False, indent=4)}", type=MsgType.RECV)
 
+        match self.target_lang:
+            case 'zh':
+                prec_chr = G.T.PREC_CHR_ZH or "default"
+                ref_audio_path = G.T.REF_PATH_ZH if prec_chr != "default" else None
+                ref_text = G.T.REF_TEXT_ZH if prec_chr != "default" else None
+            case 'en':
+                prec_chr = G.T.PREC_CHR_EN or "default"
+                ref_audio_path = G.T.REF_PATH_EN if prec_chr != "default" else None
+                ref_text = G.T.REF_TEXT_EN if prec_chr != "default" else None
+            case 'auto':
+                prec_chr = G.T.PREC_CHR_AUTO or "default"
+                ref_audio_path = G.T.REF_PATH_AUTO if prec_chr != "default" else None
+                ref_text = G.T.REF_TEXT_AUTO if prec_chr != "default" else None
+
         speech_args = {
             "input": self.text,
             # According to docs, VoxCPM does not utilize the voice param
-            "voice": G.T.PREC_CHR or "default",
+            "voice": prec_chr,
             "response_format": "wav" if self.super.lossless else "mp3",
             "speed": self.super.speed,
 
             "extra_body": {
-                "ref_audio": G.T.REF_PATH if not G.T.PREC_CHR else None,
-                "ref_text": G.T.REF_TEXT if not G.T.PREC_CHR else None,
+                "ref_audio": ref_audio_path,
+                "ref_text": ref_text,
                 "instructions": self.emo_prompt,
             }
         }
