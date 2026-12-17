@@ -93,7 +93,7 @@ class TTSRequestV2(AsyncCreator):
 
     async def _ainit(self):
         # We don't want to actually cache requests with active supers, but we impl it anyway
-        essentials = [self.emo_prompt, self.text]
+        essentials = [self.target_lang, self.emo_prompt, self.text]
         if self.super.modified:
             super_ess = list(self.super.model_dump().values())
             essentials.extend(super_ess)
@@ -137,24 +137,17 @@ class TTSRequestV2(AsyncCreator):
         if self.super.modified:
             sync_messenger(info=f"\nModified tts super params detected:\n{json.dumps(self.super.model_dump(), ensure_ascii=False, indent=4)}", type=MsgType.RECV)
 
-        match self.target_lang:
-            case 'zh':
-                prec_chr = G.T.PREC_CHR_ZH or "default"
-                ref_audio_path = G.T.REF_PATH_ZH if prec_chr != "default" else None
-                ref_text = G.T.REF_TEXT_ZH if prec_chr != "default" else None
-            case 'en':
-                prec_chr = G.T.PREC_CHR_EN or "default"
-                ref_audio_path = G.T.REF_PATH_EN if prec_chr != "default" else None
-                ref_text = G.T.REF_TEXT_EN if prec_chr != "default" else None
-            case 'auto':
-                prec_chr = G.T.PREC_CHR_AUTO or "default"
-                ref_audio_path = G.T.REF_PATH_AUTO if prec_chr != "default" else None
-                ref_text = G.T.REF_TEXT_AUTO if prec_chr != "default" else None
+        suffix = self.target_lang.upper()
+        prec_chr = getattr(G.T, f"PREC_CHR_{suffix}")
+        if prec_chr:
+            ref_audio_path = ref_text = None
+        else:
+            ref_audio_path = getattr(G.T, f"REF_PATH_{suffix}")
+            ref_text = getattr(G.T, f"REF_TEXT_{suffix}")
 
         speech_args = {
             "input": self.text,
-            # According to docs, VoxCPM does not utilize the voice param
-            "voice": prec_chr,
+            "voice": prec_chr or "default",
             "response_format": "wav" if self.super.lossless else "mp3",
             "speed": self.super.speed,
 
