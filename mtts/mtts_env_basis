@@ -16,7 +16,7 @@ MTTS_SYNBRACE_CAPV = '1.3.0'
 
 
 # MTTS model endpoint
-MTTS_TTS_ADDR = ''# http://172.17.0.1:80/tts
+MTTS_TTS_ADDR = ''# http://172.17.0.1:80/v1
 # MTTS model api key
 MTTS_TTS_KEY = ''
 # MTTS model choice, leave empty for first
@@ -46,11 +46,11 @@ MTTS_REF_PATH_EN = ''# file://..., https://...
 # Path to reference audio for auto_lang
 MTTS_REF_PATH_AUTO = ''# file://..., https://...
 # TTS text of reference audio for ZH
-MTTS_REF_TEXT_ZH = 'Now, I actually do have the perspective of the other Monika, too. And you know, honestly, the side of me that let those insults get to me is kind of frustrated.'
+MTTS_REF_TEXT_ZH = '保健品的成分与药品的成分有可能完全是一样的。'
 # TTS text of reference audio for EN
-MTTS_REF_TEXT_EN = 'Now, I actually do have the perspective of the other Monika, too. And you know, honestly, the side of me that let those insults get to me is kind of frustrated.'
+MTTS_REF_TEXT_EN = 'Now, I actually do have the perspective of the other Monica too, and you know, honestly, the sight of me that let those insults get to me is kind of frustrated.'
 # TTS text of reference audio for auto_lang
-MTTS_REF_TEXT_AUTO = 'Now, I actually do have the perspective of the other Monika, too. And you know, honestly, the side of me that let those insults get to me is kind of frustrated.'
+MTTS_REF_TEXT_AUTO = 'Now, I actually do have the perspective of the other Monica too, and you know, honestly, the sight of me that let those insults get to me is kind of frustrated.'
 # Censor TTS input or not, number for limit
 MTTS_CENSOR_QUERY = '0'
 
