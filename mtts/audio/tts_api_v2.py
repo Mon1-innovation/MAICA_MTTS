@@ -109,16 +109,20 @@ class TTSRequestV2(AsyncCreator):
             elif len(query_censor):
                 sync_messenger(info=f"Input query has censored words or phrases but ignored: {query_censor}", type=MsgType.DEBUG)
 
-
     @staticmethod
     def proceed_tts_text(text: str):
         """Standardize the text to proceed."""
         text = text.strip()
         text = ReUtils.re_sub_multi_spaces.sub(' ', text)
         text = ReUtils.re_sub_ellipsis.sub('…', text)
+        text = ReUtils.re_sub_exclaimations.sub('.', text)
+
+        text = text.replace("!", ".")
 
         if not text or text.isspace():
             raise MaicaInputWarning("TTS text is blank")
+
+        sync_messenger(info=f"Text awaiting generation: {text}", type=MsgType.PRIM_RECV)
 
         return text
 
